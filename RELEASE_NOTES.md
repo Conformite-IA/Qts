@@ -4,6 +4,48 @@ Ce dépôt ne dispose pas encore de numérotation d’application formelle dans 
 
 ---
 
+## 1.0.4 — 2026-12-14
+
+### Contenu et données (référentiel **3.1.5**)
+
+- Référentiel régénéré depuis **`30_11_2026 questionnaire_DGFIP_v15.xlsx`**, après correction des coquilles dans une copie **`…_v15_corrige.xlsx`** (105 corrections, gras conservé ; script `scripts/corrige_excel.py`).
+- **28 questions** (27 auparavant) : l'ancienne RIA-07 est scindée en **RIA-07 « Le processus de qualité des données »** et **RIA-13 « Conformité des opérations de traitement pour la préparation des données et notamment de l'annotation »**.
+- Nouvelle phase **Expérimentation** (clé `experimentation`, entre Cadrage et Développement) : 17 questions applicables.
+- Nouveau champ **`mesures.detail_experimentation`** (colonne « Info en cas d'étape expérimentation ») : remplace « Détail des mesures » à l'écran et dans le PDF quand la phase évaluée est l'expérimentation. Renseigné pour RGPD-01, 02, 04, 05, 07 et RIA-03 ; les autres questions reprennent le détail habituel.
+- Nouveau champ **`qualification: true`** (SIA-01, RGPD-01, RGPD-06, RIA-03, RIA-02, RIA-12) et nouveau champ **`liens`** (liste `{url, libelle}`).
+- Liens corrigés : AFNOR-01/02 (libellé ADEME mêlé à l'URL) et TRANS-01 (deux URL dans un seul lien) étaient non cliquables.
+- Volet de SIA-01 normalisé (« IA ACT » → « IA Act ») ; valeurs OUI/NON nettoyées (espaces insécables).
+
+### Navigation (`navigation.json`)
+
+- Sauts du classeur appliqués : **RIA-03 A → RIA-12**, **RIA-02 A/B → RIA-05**, **RIA-12 B → RIA-05**. Le saut RIA-06 → « qualité des données » n'est **pas** appliqué (il rendait RIA-13 inaccessible hors expérimentation).
+- Message d'arrêt de RIA-01 corrigé (pratique interdite, article 5).
+
+### Moteur (`index.html`)
+
+- **« Je ne sais pas »** suit désormais sa propre règle (`je_ne_sais_pas`, question suivante) au lieu d'être traité comme une réponse B : il n'arrête plus le questionnaire sur RIA-01 et ne supprime plus les volets sur SIA-01. Il reste compté **non conforme** dans le bilan.
+- **Questions de qualification hors score** : elles ne sont plus comptées conformes ni non conformes. Le bilan et le PDF affichent une section « Qualification du projet » ; une réponse B y figure dans le plan d'action avec la mention « À prendre en compte (hors score) ».
+- **Sauts vers une question non applicable à la phase** : le parcours reprend à la première question applicable qui suit la cible, au lieu de la question suivante. Les questions sautées sont marquées N/A.
+- Tri du plan d'action corrigé (« bloquant » était classé en dernier).
+- Les messages de navigation (`message`) s'affichent sur la question suivante ; le message d'arrêt s'affiche dans le bandeau.
+- Fin de questionnaire garantie : une règle « suivant » sur la dernière question mène au bilan.
+- « Revenir au questionnaire » réaffiche la dernière question répondue.
+- Bilan et PDF signalés « partiels » après un arrêt.
+- Liens : seules les URL `https://` sont rendues cliquables ; liens multiples gérés.
+- PDF : la valeur « Phase évaluée » est réduite si un mot est trop long (plus de césure au milieu de « Expérimentation »).
+- Noms de volets alignés entre `config.json`, la configuration embarquée et le référentiel.
+
+### Effets attendus sur les résultats
+
+- Les scores baissent en général par rapport à la v3.14 : SIA-01 et RGPD-01 étaient auparavant comptées **conformes** quelle que soit la réponse ; les quatre autres questions de qualification étaient comptées non conformes en réponse B.
+- Sur les phases existantes, les questions posées sont identiques à la v3.14, à l'ajout de RIA-13 près (Développement, Test, Production, Exploitation).
+
+### Tests
+
+- `tests/` : simulation automatisée (jsdom) de 609 parcours distincts par phase (toutes les combinaisons de réponses A / B / « Je ne sais pas » sur les 7 questions qui déclenchent des sauts), comparés à un calcul indépendant de la navigation, des compteurs, du score et du plan d'action ; contrôles du bouton Retour, de l'arrêt et de l'export PDF.
+
+---
+
 ## 1.0.3 — 2026-05-21
 
 ### Contenu et données

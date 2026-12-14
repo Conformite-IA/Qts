@@ -14,8 +14,9 @@ Les mesures ci-dessous ameliorent la posture de securite du service, mais ne suf
 - `X-Content-Type-Options: nosniff` via meta-equivalent.
 - `Referrer-Policy: no-referrer` via meta-equivalent.
 - `Permissions-Policy` limitant camera, microphone, geolocalisation et paiement.
-- Integrite SRI ajoutee aux ressources CDN DSFR et jsPDF.
-- Suppression du fallback jsPDF dynamique vers un second CDN.
+- Integrite SRI ajoutee aux feuilles de style DSFR (le module JavaScript DSFR reste charge sans SRI).
+- jsPDF servi localement (`jspdf.umd.min.js` à la racine), sans appel reseau.
+- Liens du referentiel rendus cliquables uniquement en `https://` (ecran et PDF).
 - Echappement HTML centralise pour les contenus injectes depuis le referentiel.
 
 ## Mesures NIS2 a documenter hors code

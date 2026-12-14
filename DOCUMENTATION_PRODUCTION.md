@@ -56,7 +56,7 @@ Pour un hébergement HTTP réel, **dupliquer** ces politiques en en-têtes HTTP 
 ### 2.3 Ressources externes et SRI
 
 - DSFR et icônes : jsDelivr, avec **intégrité SRI** sur les feuilles de style.
-- jsPDF : bundle **local** `vendor/jspdf.umd.min.js` (v2.5.1, aligné sur le paquet npm / cdnjs) — plus de chargement réseau pour l’export PDF.
+- jsPDF : bundle **local** `jspdf.umd.min.js` (racine) (v2.5.1, aligné sur le paquet npm / cdnjs) — plus de chargement réseau pour l’export PDF.
 - Module DSFR (`type="module"`) : jsDelivr **sans SRI** dans la version actuelle — **piste d’amélioration** pour la prod (self-host + SRI ou politique d’approvisionnement documentée).
 
 ### 2.4 Sanitisation des contenus injectés
@@ -69,7 +69,11 @@ Pour un hébergement HTTP réel, **dupliquer** ces politiques en en-têtes HTTP 
 
 **Hypothèse** : le référentiel JSON est une **donnée de confiance** (fournie par l’éditeur de l’outil). Une modification hostile du JSON pourrait contourner partiellement les garde-fous — la CSP limite l’exécution de script injecté.
 
-### 2.5 Liens externes
+### 2.5 Liens du référentiel
+
+- Les liens de référence (`liens[].url`, à défaut `lien`) ne sont rendus cliquables que s'ils commencent par `https://` (`isSafeHttpsUrl`), à l'écran comme dans le PDF. Le script d'import applique la même règle.
+
+### 2.6 Liens externes
 
 - Formulaire satisfaction (Galileo) : URL centralisée en variable `QC_FEEDBACK_SURVEY_URL` dans le script ; le lien HTML du bilan duplique la même URL pour rester utilisable sans JavaScript active.
 
@@ -107,7 +111,20 @@ En impression (Ctrl+P) :
 
 ---
 
-## 5. Liste de contrôle hébergement (hors dépôt)
+## 5. Règles de calcul du bilan
+
+| Réponse | Question ordinaire | Question de qualification (`qualification: true`) |
+|---|---|---|
+| A | Conforme | Hors score, section « Qualification du projet » |
+| B | Non conforme, plan d'action | Hors score, plan d'action « À prendre en compte (hors score) » |
+| Je ne sais pas | Non conforme, plan d'action | Non conforme, plan d'action |
+| Sautée / non répondue | N/A | N/A |
+
+Score = conformes / (conformes + non conformes), arrondi. La pondération de `config.json` n'est pas utilisée dans le calcul ; la criticité sert au tri du plan d'action.
+
+Phase **Expérimentation** : le bloc « Détail des mesures » utilise `mesures.detail_experimentation` s'il existe, sinon `mesures.detail`.
+
+## 6. Liste de contrôle hébergement (hors dépôt)
 
 - [ ] Servir uniquement en **HTTPS** avec certificats valides et configuration TLS à jour  
 - [ ] Rejouer **CSP** et politiques équivalentes en **en-têtes HTTP**  
@@ -117,9 +134,10 @@ En impression (Ctrl+P) :
 
 ---
 
-## 6. Fichiers de données versionnés
+## 7. Fichiers de données versionnés
 
 - `referentiel.json`, `navigation.json`, `config.json` sont validés au chargement par des fonctions de validation structurelle (règles de navigation résolues, questions référencées, etc.).
+- La copie embarquée dans `index.html` doit rester identique aux fichiers JSON : lancer `scripts/sync_embedded.py` après chaque modification.
 
 ---
 

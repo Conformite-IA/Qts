@@ -23,7 +23,7 @@ Cette auto-evaluation ne remplace pas un audit juridique, un audit RGAA, une ana
 ## Ecarts identifies
 
 - Le referentiel est duplique entre `referentiel.json` et le bloc embarque dans `index.html`, ce qui augmente le poids initial.
-- Les dependances DSFR et jsPDF sont encore chargees depuis des CDN, meme si elles sont maintenant protegees par SRI.
+- Les dependances DSFR sont encore chargees depuis un CDN (feuilles de style protegees par SRI, module JavaScript sans SRI) ; jsPDF est servi localement.
 - Aucune mesure automatisee du poids de page, du nombre de requetes, du temps de chargement ou de l'impact environnemental n'est fournie.
 - Aucune declaration publique complete RGESN n'est encore reliee depuis l'interface.
 
