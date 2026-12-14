@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coherence:
+    name: Cohérence des données
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copie embarquée identique aux fichiers JSON
+        run: python3 scripts/sync_embedded.py --check
+      - name: Fichiers JSON valides
+        run: for f in referentiel.json navigation.json config.json; do python3 -m json.tool "$f" > /dev/null; done
+
+  interface:
+    name: Navigation et export PDF
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+        working-directory: tests
+      - run: node test_nav.js
+        working-directory: tests
+      - name: Export PDF
+        working-directory: tests
+        run: |
+          node test_pdf.js > resultats_pdf.json
+          node -e "const r=require('./resultats_pdf.json'); const ko=Object.entries(r).filter(([k,v])=>!v.pdfOk); if(ko.length){console.error('PDF non généré :', ko.map(x=>x[0])); process.exit(1)} console.log('PDF générés :', Object.keys(r).join(', '))"
+
+  parcours:
+    name: Parcours (${{ matrix.phase }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [cadrage, experimentation, developpement, test, production, exploitation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+        working-directory: tests
+      - name: Simulation de tous les parcours
+        working-directory: tests
+        run: |
+          node tests.js ${{ matrix.phase }} | tee resultat.log
+          grep -q "Tous les contrôles passent" resultat.log

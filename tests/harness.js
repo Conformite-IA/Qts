@@ -10,7 +10,7 @@ function load(file) {
   vc.on('error', e => errors.push(String(e && e.stack || e)));
   vc.on('jsdomError', e => errors.push(String(e && e.message || e)));
   const dom = new JSDOM(HTML[file], { runScripts: 'dangerously', url: 'file:///x/index.html', virtualConsole: vc, pretendToBeVisual: true,
-    beforeParse(w) { w.fetch = () => Promise.reject(new Error('offline')); w.scrollTo = () => {}; w.confirm = () => true;
+    beforeParse(w) { w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; w.fetch = () => Promise.reject(new Error('offline')); w.scrollTo = () => {}; w.confirm = () => true;
       w.HTMLElement.prototype.scrollIntoView = () => {}; } });
   return { dom, w: dom.window, d: dom.window.document, errors };
 }

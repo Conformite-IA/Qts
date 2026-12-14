@@ -42,4 +42,4 @@ Les mesures ci-dessous ameliorent la posture de securite du service, mais ne suf
 
 ## Contact securite
 
-dntum.donnees.conformiteødgfip.finances.gouv.fr
+dntum.donnees.conformite@dgfip.finances.gouv.fr

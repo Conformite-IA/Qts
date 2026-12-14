@@ -4,6 +4,25 @@ Ce dépôt ne dispose pas encore de numérotation d’application formelle dans 
 
 ---
 
+## 1.0.5 — 2026-12-14
+
+Référentiel inchangé (**3.1.5**).
+
+### Sécurité
+
+- **jsPDF 2.5.1 → 4.2.1** : corrige plusieurs vulnérabilités publiées (AcroForm, images GIF/BMP, `addJS`, version Node.js). L'application n'utilisait pas ces fonctions, mais la version 2.5.1 était signalée par les scanners. Le PDF généré est identique (mêmes pages, même mise en page).
+- Adresse du contact sécurité corrigée dans `SECURITY.md`.
+
+### Dépôt et publication
+
+- **Site réduit** : le workflow `pages.yml` ne publie plus que les cinq fichiers de la page ; scripts, tests et documentation ne sont plus servis par le site.
+- Classeur Excel source retiré du dépôt (il reste dans l'historique Git).
+- **Tests automatiques** (`tests.yml`) à chaque pull request : cohérence de la copie embarquée, navigation, export PDF, parcours des six phases.
+- `scripts/sync_embedded.py --check` : vérifie sans modifier.
+- Licence **Etalab 2.0** (`LICENSE`).
+
+---
+
 ## 1.0.4 — 2026-12-14
 
 ### Contenu et données (référentiel **3.1.5**)

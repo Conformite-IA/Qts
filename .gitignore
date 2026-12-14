@@ -1,4 +1,7 @@
 node_modules/
 tests/node_modules/
+tests/package-lock.json
 tests/pdf_*.pdf
+tests/resultats_pdf.json
+*.xlsx
 .DS_Store
