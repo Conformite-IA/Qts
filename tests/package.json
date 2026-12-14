@@ -1,0 +1,3 @@
+{ "name": "questionnaire-ia-tests", "private": true, "description": "Tests de non-régression (jsdom)",
+  "scripts": { "test": "node test_nav.js && node test_pdf.js && node tests.js experimentation" },
+  "dependencies": { "jsdom": "^24.0.0" } }

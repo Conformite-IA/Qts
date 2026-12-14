@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.4",
   "application": {
     "titre": "Questionnaire conformité IA",
     "sousTitre": "Auto-évaluation réglementaire pour les systèmes d'intelligence artificielle",
@@ -43,13 +43,14 @@
     },
     "phases": {
       "cadrage": "Cadrage / Conception",
+      "experimentation": "Expérimentation",
       "developpement": "Développement / Intégration",
       "test": "Test / Validation",
       "production": "Production",
       "exploitation": "Exploitation / Amélioration"
     },
     "messages": {
-      "bienvenue": "Ce questionnaire vous permet d'évaluer la conformité de votre système d'IA au regard du Règlement IA (RIA), du RGPD et des référentiels AFNOR SPEC/RGESN.",
+      "bienvenue": "Ce questionnaire vous permet d'évaluer la conformité de votre système d'IA au regard du Règlement IA (RIA), du RGPD et des référentiels AFNOR / RGESN.",
       "questionnaireStoppe": "Le questionnaire a été arrêté car une non-conformité bloquante a été détectée.",
       "questionnaireTermine": "Félicitations ! Vous avez terminé l'évaluation de conformité.",
       "sauvegardEffectuee": "Votre progression a été sauvegardée.",
@@ -68,22 +69,38 @@
       "icone": "fr-icon-shield-line",
       "description": "Règlement Général sur la Protection des Données"
     },
-    "AFNOR SPEC / RGESN": {
+    "AFNOR / RGESN": {
       "couleur": "#18753C",
       "icone": "fr-icon-leaf-line",
       "description": "Référentiels de sobriété numérique"
     },
-    "IA Act / AFNOR SPEC / RGESN": {
+    "IA Act / AFNOR / RGESN": {
       "couleur": "#695240",
       "icone": "fr-icon-team-line",
       "description": "Transverse — Formation et sensibilisation"
     }
   },
   "ponderation": {
-    "bloquant": { "poids": 100, "label": "Bloquant", "couleur": "#CE0500" },
-    "important": { "poids": 75, "label": "Important", "couleur": "#B34000" },
-    "recommande": { "poids": 50, "label": "Recommandé", "couleur": "#695240" },
-    "facultatif": { "poids": 25, "label": "Facultatif", "couleur": "#666666" }
+    "bloquant": {
+      "poids": 100,
+      "label": "Bloquant",
+      "couleur": "#CE0500"
+    },
+    "important": {
+      "poids": 75,
+      "label": "Important",
+      "couleur": "#B34000"
+    },
+    "recommande": {
+      "poids": 50,
+      "label": "Recommandé",
+      "couleur": "#695240"
+    },
+    "facultatif": {
+      "poids": 25,
+      "label": "Facultatif",
+      "couleur": "#666666"
+    }
   },
   "resultatsApiUrl": ""
 }

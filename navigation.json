@@ -1,6 +1,6 @@
 {
-  "version": "3.1.4",
-  "date": "2026-05-21",
+  "version": "3.1.5",
+  "date": "2026-12-14",
   "regles": [
     {
       "question_id": "SIA-01",
@@ -30,7 +30,7 @@
         },
         "b": {
           "action": "stop",
-          "message": "Le questionnaire s'arrête ici : votre outil n'entre pas dans le périmètre réglementaire de l'IA."
+          "message": "Le questionnaire s'arrête ici : votre outil met en œuvre une pratique interdite par le Règlement IA (article 5)."
         },
         "je_ne_sais_pas": {
           "action": "next"
@@ -115,7 +115,7 @@
         "a": {
           "action": "goto",
           "cible": "RGPD-08",
-          "message": null
+          "message": "Aucune donnée sensible : la question sur leur encadrement est sans objet."
         },
         "b": {
           "action": "next"
@@ -196,24 +196,12 @@
       }
     },
     {
-      "question_id": "RIA-02",
-      "reponses": {
-        "a": {
-          "action": "next"
-        },
-        "b": {
-          "action": "next"
-        },
-        "je_ne_sais_pas": {
-          "action": "next"
-        }
-      }
-    },
-    {
       "question_id": "RIA-03",
       "reponses": {
         "a": {
-          "action": "next"
+          "action": "goto",
+          "cible": "RIA-12",
+          "message": "Système à haut risque : la question sur le risque limité est sans objet."
         },
         "b": {
           "action": "next"
@@ -224,13 +212,17 @@
       }
     },
     {
-      "question_id": "RIA-04",
+      "question_id": "RIA-02",
       "reponses": {
         "a": {
-          "action": "next"
+          "action": "goto",
+          "cible": "RIA-05",
+          "message": "Système à risque limité : les questions sur les rôles et démarches propres au haut risque sont sans objet."
         },
         "b": {
-          "action": "next"
+          "action": "goto",
+          "cible": "RIA-05",
+          "message": "Les questions sur les rôles et démarches propres au haut risque sont sans objet."
         },
         "je_ne_sais_pas": {
           "action": "next"
@@ -239,6 +231,22 @@
     },
     {
       "question_id": "RIA-12",
+      "reponses": {
+        "a": {
+          "action": "next"
+        },
+        "b": {
+          "action": "goto",
+          "cible": "RIA-05",
+          "message": "Rôle de déployeur : la question sur les démarches administratives du fournisseur est sans objet."
+        },
+        "je_ne_sais_pas": {
+          "action": "next"
+        }
+      }
+    },
+    {
+      "question_id": "RIA-04",
       "reponses": {
         "a": {
           "action": "next"
@@ -267,6 +275,20 @@
     },
     {
       "question_id": "RIA-06",
+      "reponses": {
+        "a": {
+          "action": "next"
+        },
+        "b": {
+          "action": "next"
+        },
+        "je_ne_sais_pas": {
+          "action": "next"
+        }
+      }
+    },
+    {
+      "question_id": "RIA-13",
       "reponses": {
         "a": {
           "action": "next"
