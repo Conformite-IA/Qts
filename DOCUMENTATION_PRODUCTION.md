@@ -56,7 +56,7 @@ Pour un hébergement HTTP réel, **dupliquer** ces politiques en en-têtes HTTP 
 ### 2.3 Ressources externes et SRI
 
 - DSFR et icônes : jsDelivr, avec **intégrité SRI** sur les feuilles de style.
-- jsPDF : bundle **local** `jspdf.umd.min.js` (racine) (v2.5.1, aligné sur le paquet npm / cdnjs) — plus de chargement réseau pour l’export PDF.
+- jsPDF : bundle **local** `jspdf.umd.min.js` (racine) (v4.2.1, fichier `dist/jspdf.umd.min.js` du paquet npm ; nécessite `TextEncoder`, présent dans tous les navigateurs actuels) — plus de chargement réseau pour l’export PDF.
 - Module DSFR (`type="module"`) : jsDelivr **sans SRI** dans la version actuelle — **piste d’amélioration** pour la prod (self-host + SRI ou politique d’approvisionnement documentée).
 
 ### 2.4 Sanitisation des contenus injectés

@@ -50,7 +50,13 @@ Puis ouvrir `http://localhost:8080/` dans le navigateur.
 
 ### Option B — Hébergement statique
 
-Copier l’ensemble des fichiers (`index.html`, `*.json`) sur tout hébergement ne servant que des fichiers statiques (objet de stockage + CDN, GitHub Pages, etc.). Veiller à ce que les quatre fichiers ci-dessus restent au **même niveau de répertoire** que `index.html`.
+Copier les cinq fichiers de la page (`index.html`, `referentiel.json`, `navigation.json`, `config.json`, `jspdf.umd.min.js`) sur tout hébergement ne servant que des fichiers statiques, au **même niveau de répertoire**. Les dossiers `scripts/`, `tests/` et la documentation ne sont pas nécessaires au fonctionnement.
+
+### Publication GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` publie le site à chaque modification de `main`, en ne déposant que les cinq fichiers ci-dessus. Prérequis : *Settings → Pages → Source* = **GitHub Actions**.
+
+Adresse : https://conformite-ia.github.io/Qts/
 
 ---
 
@@ -59,7 +65,7 @@ Copier l’ensemble des fichiers (`index.html`, `*.json`) sur tout hébergement 
 1. **Accueil** : cocher les prérequis, saisir le nom du projet, choisir une phase du cycle de vie (Cadrage, **Expérimentation**, Développement, Test, Production, Exploitation), puis lancer l’évaluation.
 2. **Questionnaire** : répondre par bloc A, B ou « Je ne sais pas » ; suivre les messages de navigation ou d’arrêt selon `navigation.json`.
 3. **Bilan** : consulter le score, le détail par volet, la qualification du projet (hors score), les points conformes et le plan d’action. « Je ne sais pas » compte comme non conforme.
-4. **Export PDF** : document **texte sélectionnable** (jsPDF / Helvetica). Le **bilan** commence le document (synthèse, points conformes, plan d’action comme à l’écran) ; les **mentions légales / CRPA / contribution** sont en **dernière section**. Texte cadré à la largeur utile (césure) et **justifié** sur les paragraphes (dernière ligne alignée à gauche quand le moteur fournit plusieurs lignes). Rappels encadrés dans le plan d’action ; gras `<b>` via **`wRich`**. jsPDF **local** (`jspdf.umd.min.js` (racine) v2.5.1).
+4. **Export PDF** : document **texte sélectionnable** (jsPDF / Helvetica). Le **bilan** commence le document (synthèse, points conformes, plan d’action comme à l’écran) ; les **mentions légales / CRPA / contribution** sont en **dernière section**. Texte cadré à la largeur utile (césure) et **justifié** sur les paragraphes (dernière ligne alignée à gauche quand le moteur fournit plusieurs lignes). Rappels encadrés dans le plan d’action ; gras `<b>` via **`wRich`**. jsPDF **local** (`jspdf.umd.min.js` à la racine, v4.2.1).
 
 Les limitations légales et la valeur indicative des résultats sont rappelées en **fin de PDF** et dans l’interface. Voir [DOCUMENTATION_PRODUCTION.md](./DOCUMENTATION_PRODUCTION.md) pour l’audit d’architecture et les points d’hébergement.
 
@@ -130,6 +136,10 @@ Le tableau `regles` associe chaque `question_id` à des actions selon la répons
 
 ## Tests
 
+Le workflow `.github/workflows/tests.yml` lance automatiquement, à chaque pull request et sur `main` : le contrôle de la copie embarquée (`scripts/sync_embedded.py --check`), les tests de navigation et d'export PDF, et la simulation des parcours des six phases.
+
+En local :
+
 ```bash
 cd tests && npm install && npm test          # navigation, PDF et parcours de la phase Expérimentation
 node tests.js production                      # parcours d'une autre phase (environ 2 minutes)
@@ -172,3 +182,11 @@ L’interface reprend des composants et classes du [Système de design de l’É
 
 - Suivi des livraisons : [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 - Pour signaler une vulnérabilité : renseigner la section « Contact sécurité » dans [SECURITY.md](./SECURITY.md).
+
+---
+
+## Licence
+
+Code et contenus publiés sous [Licence Ouverte / Open Licence 2.0 (Etalab)](./LICENSE). jsPDF reste sous sa propre licence (MIT).
+
+Le classeur Excel source n'est pas versionné dans ce dépôt.
